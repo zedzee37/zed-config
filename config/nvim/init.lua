@@ -71,3 +71,8 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 	group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
 	callback = function() vim.hl.on_yank() end,
 })
+vim.api.nvim_create_autocmd("BufReadPre", {
+	desc = "Set wrapping when in text files",
+	pattern = { "*.md", "*.txt" },
+	callback = function(event) vim.cmd("set wrap") end
+})

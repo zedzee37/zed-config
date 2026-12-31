@@ -1,0 +1,12 @@
+[font]
+normal = { family = "Iosevka Term" }
+size = 13
+
+[colors.primary]
+background = "#000000"
+
+[mouse]
+hide_when_typing = true
+
+[window]
+startup_mode = "Fullscreen"

@@ -1,11 +1,24 @@
 return { 'nvim-telescope/telescope.nvim', tag = 'v0.2.0',
 	dependencies = { 'nvim-lua/plenary.nvim' },
 	config = function()
-		local builtin = require('telescope.builtin')
 		local telescope = require("telescope")
+		local builtin = require('telescope.builtin')
+		local actions = require("telescope.actions")
 		local utils = require("telescope.utils")
 
 		telescope.setup({
+			defaults = {
+				mappings = {
+					i = {
+						["<C-Down>"] = actions.cycle_history_next,
+						["<C-Up>"] = actions.cycle_history_prev,
+					},
+					n = {
+						["<C-Down>"] = actions.cycle_history_next,
+						["<C-Up>"] = actions.cycle_history_prev,
+					},
+				},
+			},
 			extensions = {
 				fzf = {
 					fuzzy = true,
